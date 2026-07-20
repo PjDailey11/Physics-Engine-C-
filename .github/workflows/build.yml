@@ -1,0 +1,22 @@
+name: C++ Build Check
+
+# Trigger the pipeline on pushes or pull requests to the main branch
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    # Use standard Ubuntu, which comes with g++ pre-installed
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Pull your code onto the GitHub server
+    - name: Checkout Code
+      uses: actions/checkout@v4
+    
+    # 2. Run your specific compile command
+    - name: Compile Engine
+      run: g++ -I include/physics src/main.cpp src/physics/*.cpp -o main
