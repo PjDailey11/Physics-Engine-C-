@@ -1,0 +1,13 @@
+# Version control
+.git
+.gitignore
+.github
+
+# IDE configurations
+.vscode
+
+# Compiled binaries and object files
+*.exe
+*.o
+main
+engine
